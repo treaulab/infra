@@ -64,8 +64,12 @@ data:
         icon: mdi-school
       Cyber Lab Platforms:
         style: "row"
-        columns: 5
+        columns: 4
         icon: mdi-shield-check
+      Experimental:
+        style: "row"
+        columns: 4
+        icon: mdi-flask
 
   widgets.yaml: |
     - search:
@@ -128,17 +132,18 @@ data:
             description: "Cybersecurity CTF Challenges"
             ping: "http://duckling.ctf.com"
 
-        - Classroom Git:
-            icon: forgejo
-            href: "http://git.class.net"
-            description: "Self-Hosted Git & Code Collaboration"
-            ping: "http://forgejo:3000"
-
         - NETLAB+:
             icon: cisco
             href: "https://netlab.pccsk12.com"
             description: "P-CCS Networking & Cyber Lab"
             ping: "https://netlab.pccsk12.com"
+
+    - Experimental:
+        - Classroom Git:
+            icon: forgejo
+            href: "http://git.class.net"
+            description: "Self-Hosted Git & Code Collaboration"
+            ping: "http://forgejo:3000"
 
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
