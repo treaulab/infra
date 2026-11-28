@@ -64,7 +64,7 @@ data:
         icon: mdi-school
       Cyber Lab Platforms:
         style: "row"
-        columns: 4
+        columns: 5
         icon: mdi-shield-check
 
   widgets.yaml: |
@@ -128,6 +128,12 @@ data:
             description: "Cybersecurity CTF Challenges"
             ping: "http://duckling.ctf.com"
 
+        - Classroom Git:
+            icon: forgejo
+            href: "http://git.class.net"
+            description: "Self-Hosted Git & Code Collaboration"
+            ping: "http://forgejo:3000"
+
         - NETLAB+:
             icon: cisco
             href: "https://netlab.pccsk12.com"
@@ -182,9 +188,12 @@ spec:
             - "status.class.net"
             - "class.net"
             - "class"
+            - "git.class.net"
+            - "forgejo.class.net"
       initContainers:
         - name: init-config
           image: ghcr.io/gethomepage/homepage:latest
+          imagePullPolicy: IfNotPresent
           command: ["sh", "-c", "cp /config-templates/* /app/config/"]
           volumeMounts:
             - name: config-templates

@@ -54,6 +54,8 @@ spec:
             - "class.net"
             - "class"
             - "class.lan"
+            - "git.class.net"
+            - "forgejo.class.net"
       containers:
         - name: uptime-kuma
           image: louislam/uptime-kuma:2

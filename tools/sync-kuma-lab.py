@@ -40,6 +40,7 @@ groups_data = [
         "weight": 1,
         "monitors": [
             {"name": "Class Lab Hub (http://class.net)", "type": "http", "url": "http://class.net", "interval": 60},
+            {"name": "Classroom Git (http://git.class.net)", "type": "http", "url": "http://git.class.net", "interval": 60},
             {"name": "CTFd Platform (http://duckling.ctf.com)", "type": "http", "url": "http://duckling.ctf.com", "interval": 60},
             {"name": "Duckling AI Tutor (https://duckling.ai)", "type": "http", "url": "https://duckling.ai", "interval": 60, "ignore_tls": True},
             {"name": "PCCSK12 NETLAB+ (https://netlab.pccsk12.com)", "type": "http", "url": "https://netlab.pccsk12.com", "interval": 60, "ignore_tls": True},

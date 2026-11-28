@@ -40,7 +40,10 @@ kubernetes/
 ├── minecraft/                # Standalone 1-node cluster (minecraft @ 192.168.10.76)
 │   ├── helmfile.yaml         # MetalLB + Traefik releases
 │   └── manifests/
-│       └── metallb-pool.yaml # minecraft-pool: 192.168.10.77 - 192.168.10.81
+│       ├── forgejo.yaml      # Deployment, PVC (10Gi), Service, and Ingress (git.class.net)
+│       ├── homepage.yaml     # Class Lab Hub dashboard deployment & Traefik ingress (class.net)
+│       ├── metallb-pool.yaml # minecraft-pool: 192.168.10.77 - 192.168.10.81
+│       └── uptime-kuma.yaml  # Deployment, PVC (4Gi), Service, and Ingress (status.class.net)
 └── images/                   # Dockerfiles & build contexts for custom cluster images
 ```
 
