@@ -145,6 +145,12 @@ data:
             description: "Self-Hosted Git & Code Collaboration"
             ping: "http://forgejo:3000"
 
+        - CTFd Sandbox:
+            icon: ctfd
+            href: "http://ctf.class.net"
+            description: "Classroom CTF Sandbox & Challenge Lab"
+            ping: "http://ctfd:8000"
+
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
     body, #page_wrapper, #inner_wrapper {
@@ -195,6 +201,8 @@ spec:
             - "class"
             - "git.class.net"
             - "forgejo.class.net"
+            - "ctf.class.net"
+            - "ctfd.class.net"
       initContainers:
         - name: init-config
           image: ghcr.io/gethomepage/homepage:latest
