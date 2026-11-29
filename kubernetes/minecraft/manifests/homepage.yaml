@@ -143,13 +143,7 @@ data:
             icon: forgejo
             href: "http://git.class.net"
             description: "Self-Hosted Git & Code Collaboration"
-            ping: "http://forgejo:3000"
-
-        - CTFd Sandbox:
-            icon: ctfd
-            href: "http://ctf.class.net"
-            description: "Classroom CTF Sandbox & Challenge Lab"
-            ping: "http://ctfd:8000"
+            ping: "http://git.class.net"
 
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
@@ -185,6 +179,10 @@ spec:
             - "duckling.ctf.com"
             - "minecraft.duckling.local"
             - "minecraft.host"
+            - "git.class.net"
+            - "forgejo.class.net"
+            - "ctf.class.net"
+            - "ctfd.class.net"
         - ip: "192.168.10.70"
           hostnames:
             - "exam.duckling.local"
@@ -199,10 +197,6 @@ spec:
             - "status.class.net"
             - "class.net"
             - "class"
-            - "git.class.net"
-            - "forgejo.class.net"
-            - "ctf.class.net"
-            - "ctfd.class.net"
       initContainers:
         - name: init-config
           image: ghcr.io/gethomepage/homepage:latest
