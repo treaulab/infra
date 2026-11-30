@@ -42,41 +42,6 @@ all:
           ansible_user: treau
           ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
           k3s_role: agent
-        mars:
-          ansible_host: 192.168.10.22 # Proxmox VM 503 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        jupiter:
-          ansible_host: 192.168.10.23 # Proxmox VM 504 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        saturn:
-          ansible_host: 192.168.10.24 # Proxmox VM 505 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        uranus:
-          ansible_host: 192.168.10.25 # Proxmox VM 506 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        neptune:
-          ansible_host: 192.168.10.26 # Proxmox VM 507 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        pluto:
-          ansible_host: 192.168.10.27 # Proxmox VM 508 LAN IP
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
-        raspi:
-          ansible_host: 192.168.10.161 # Raspberry Pi ARM64 (1GB RAM)
-          ansible_user: pi
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
     routers:
       hosts:
         i:
@@ -89,6 +54,10 @@ all:
           ansible_user: treau
           ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
           enable_dpi_gateway: true
+        raspi:
+          ansible_host: 192.168.10.161 # Raspberry Pi 3B+ 5GHz Bridged Access Point
+          ansible_user: pi
+          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
     untrusted:
       hosts:
         beefyboi:

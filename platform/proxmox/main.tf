@@ -50,7 +50,7 @@ locals {
   # Cloud Image
   cloud_image_url       = "https://cloud-images.ubuntu.com/minimal/releases/resolute/release/ubuntu-26.04-minimal-cloudimg-amd64.img"
   cloud_image_file_name = "ubuntu-26.04-minimal-cloudimg-amd64.qcow2"
-  cloud_image_checksum  = "ee808a4ad9e4bab636cec268e1b6385115e756be45ee30d7b3df84b832908ddc"
+  cloud_image_checksum  = "301a9adf6689ef013c91b22590e6a99ff2a4ffcba726f6b8c0a1716f5de8ea6b"
 
   # ============================================================================
   # VM FLEET: Add, remove, or edit your virtual machines here
@@ -74,7 +74,7 @@ locals {
       vm_id         = 500
       ipv4_address  = "192.168.10.11/24"
       mac_address   = "B8:2A:72:3F:81:4A"
-      cores         = 2
+      cores         = 4
       memory_mb     = 8192
       memory_min_mb = 4096
       disk_size_gb  = 32
@@ -86,9 +86,9 @@ locals {
       vm_id         = 501
       ipv4_address  = "192.168.10.13/24"
       mac_address   = "3C:D9:2B:65:19:D8"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
+      cores         = 8
+      memory_mb     = 24576
+      memory_min_mb = 8192
       disk_size_gb  = 32
       startup_order = 2
       tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
@@ -98,83 +98,11 @@ locals {
       vm_id         = 502
       ipv4_address  = "192.168.10.14/24"
       mac_address   = "E4:54:E8:90:3C:55"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
+      cores         = 8
+      memory_mb     = 24576
+      memory_min_mb = 8192
       disk_size_gb  = 32
       startup_order = 3
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    mars = {
-      vm_id         = 503
-      ipv4_address  = "192.168.10.22/24"
-      mac_address   = "00:25:90:D1:4E:82"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 4
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    jupiter = {
-      vm_id         = 504
-      ipv4_address  = "192.168.10.23/24"
-      mac_address   = "34:17:EB:42:09:A6"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 5
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    saturn = {
-      vm_id         = 505
-      ipv4_address  = "192.168.10.24/24"
-      mac_address   = "18:66:DA:77:B0:13"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 6
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    uranus = {
-      vm_id         = 506
-      ipv4_address  = "192.168.10.25/24"
-      mac_address   = "9C:B6:54:18:2D:6E"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 7
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    neptune = {
-      vm_id         = 507
-      ipv4_address  = "192.168.10.26/24"
-      mac_address   = "00:E0:4C:68:5A:91"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 8
-      tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
-      description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
-    }
-    pluto = {
-      vm_id         = 508
-      ipv4_address  = "192.168.10.27/24"
-      mac_address   = "A0:36:9F:8C:33:F4"
-      cores         = 2
-      memory_mb     = 8192
-      memory_min_mb = 4096
-      disk_size_gb  = 32
-      startup_order = 9
       tags          = ["internal", "k3s", "tofu", "ubuntu-26.04"]
       description   = "Managed by OpenTofu (platform/proxmox) - K3s Worker Node"
     }
