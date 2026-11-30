@@ -32,7 +32,7 @@ kubernetes/
 │   └── values/               # Shared Helm values overrides
 │       ├── metallb.yaml      # Controller & speaker configuration
 │       └── traefik.yaml      # Traefik LoadBalancer service & entrypoints
-├── main/                     # Main multi-node cluster (mercury...pluto)
+├── main/                     # Main 3-node cluster (mercury, venus, earth)
 │   ├── helmfile.yaml         # MetalLB + Traefik releases
 │   └── manifests/
 │       ├── ctfd.yaml         # MariaDB, Redis, and CTFd Deployment + Ingress (ctf.class.net)
