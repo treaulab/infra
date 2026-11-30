@@ -1,0 +1,24 @@
+apiVersion: v1
+data:
+    domain: ENC[AES256_GCM,data:lb26k4d57fdccZw3,iv:9SEi62apiH1mBym3+L2Ts8R6JFtufG2uU/4n3pZ0Vm8=,tag:4AIc/VyrdzVfm4G12GYGew==,type:str]
+    password: ENC[AES256_GCM,data:wkgfkahsQHriYTld963DokmAWOP9dpj1cye6ztAk1Lk=,iv:isxmH/NjYsk99EyHviJjyblpygvHmFfwQGR8Fae71cY=,tag:vSeIDvvn8jGQb6SnkcJX+Q==,type:str]
+    username: ENC[AES256_GCM,data:3BduQMsuvMN8QnGf,iv:VbTAQ7XlbjtciGs8V7M36OAkZgHUMTmDSfd+pHGp3rA=,tag:4htn4eEMsZOvd93N1kxluw==,type:str]
+kind: Secret
+metadata:
+    name: smb-mamaduck-creds
+    namespace: kube-system
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNVTdwWmU4OWFkMDNDZExC
+            ME92S3JlYWNCQlpTOFRzdzMvbjBoc2krdHkwCkRaYzhqdll6RzE1Wld5aXpMUVVS
+            LzN5ekh0cHdyUk9odCtSOUlnMmlkRDgKLS0tIFBPZDQ5VnNpYzFFemVLOHR2eW1Y
+            N3VkWW5paDJXemRza3cxZmx3RDRZM1EKXVXCY1pdaFx/QQ1siiqM3LsITZmqEIW+
+            WOkSk4FxvEeOTq/hpvkaiOPaGDnu3wVBa6/F/CU/Yd9Q1aPQrxsOww==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age10djfcugtmse53dru26n4hlxfqj92tkkyu3r934uyl8wn7sha3ssstyn2fa
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-11-30T15:12:06Z"
+    mac: ENC[AES256_GCM,data:NESdDcdD6oP64QE1ZPNASvptwffm3/54Eb3qkF7ESxmJERp7IKBOJ4W/nPgwa5pEuqdpBEWssCvhDxQz62NnxYgNpW82xn0c8FOqh6aDo8tTPpsIZvUfonp2h67f5p2uIV6v58Jl9oj4VgYcq9t4jR9ydcVrSgWfJAfh3WklxwU=,iv:SFXMfexhBCJu4Fh8jfsg8Puo5UG5rO4gtD4el22gqRk=,tag:+3+TZJx++UVmLAds5z8zUw==,type:str]
+    version: 3.13.3

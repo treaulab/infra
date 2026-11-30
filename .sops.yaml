@@ -1,0 +1,6 @@
+creation_rules:
+  - path_regex: ^kubernetes/.*\.enc\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age10djfcugtmse53dru26n4hlxfqj92tkkyu3r934uyl8wn7sha3ssstyn2fa
+  - path_regex: \.enc\.ya?ml$
+    age: age10djfcugtmse53dru26n4hlxfqj92tkkyu3r934uyl8wn7sha3ssstyn2fa
