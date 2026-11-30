@@ -40,6 +40,7 @@ kubernetes/
 │       ├── homepage.yaml     # Class Lab Hub dashboard deployment & Traefik ingress (class.net)
 │       ├── jellyfin.yaml     # Jellyfin media server + MAMADUCK SMB media PVC (media.class.net)
 │       ├── metallb-pool.yaml # lan-pool: 192.168.10.77 - 192.168.10.81
+│       ├── plusprep.yaml     # PlusPrep Security+ static web app via MAMADUCK SMB (plusprep.class.net)
 │       ├── smb-creds.enc.yaml # SOPS-encrypted DUCKLING\svc-apps SMB Secret (kube-system)
 │       ├── smb-storage.yaml  # SMB3.1.1 StorageClasses backed by MAMADUCK (D:\AppsData, E:\Backups)
 │       └── uptime-kuma.yaml  # Deployment, PVC (4Gi), Service, and Ingress (status.class.net)

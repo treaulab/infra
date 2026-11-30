@@ -1,0 +1,167 @@
+---
+# 1. Static Web Content Storage (MAMADUCK D:\AppsData\Web\PlusPrep via encrypted SMB3.1.1)
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: plusprep-web-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: smb-mamaduck-static
+  mountOptions:
+    - dir_mode=0755
+    - file_mode=0644
+    - vers=3.1.1
+    - seal
+  csi:
+    driver: smb.csi.k8s.io
+    volumeHandle: smb-mamaduck-apps-web-plusprep
+    volumeAttributes:
+      source: "//192.168.10.5/AppsData"
+    nodeStageSecretRef:
+      name: smb-mamaduck-creds
+      namespace: kube-system
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: plusprep-web
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: smb-mamaduck-static
+  volumeName: plusprep-web-pv
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+# 2. Deployment (nginx:alpine)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plusprep
+  namespace: default
+  labels:
+    app.kubernetes.io/name: plusprep
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: plusprep
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: plusprep
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              name: http
+          volumeMounts:
+            - name: web-root
+              mountPath: /usr/share/nginx/html
+              subPath: Web/PlusPrep
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 15
+      volumes:
+        - name: web-root
+          persistentVolumeClaim:
+            claimName: plusprep-web
+
+---
+# 3. Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: plusprep
+  namespace: default
+  labels:
+    app.kubernetes.io/name: plusprep
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      name: http
+  selector:
+    app.kubernetes.io/name: plusprep
+
+---
+# 4. Ingress (Traefik)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plusprep
+  namespace: default
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: plusprep.class.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80
+    - host: prep.class.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80
+    - host: plusprep
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80
+    - host: plusprep.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80

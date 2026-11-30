@@ -151,6 +151,12 @@ data:
             description: "Self-Hosted Media Streaming Server"
             ping: "http://media.class.net"
 
+        - PlusPrep Security+:
+            icon: mdi-shield-key
+            href: "http://plusprep.class.net"
+            description: "CompTIA Security+ Study & Practice App"
+            ping: "http://plusprep.class.net"
+
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
     body, #page_wrapper, #inner_wrapper {
@@ -193,6 +199,8 @@ spec:
             - "ctfd.class.net"
             - "media.class.net"
             - "jellyfin.class.net"
+            - "plusprep.class.net"
+            - "prep.class.net"
         - ip: "192.168.10.70"
           hostnames:
             - "exam.duckling.local"
