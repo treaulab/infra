@@ -38,6 +38,7 @@ kubernetes/
 │       ├── ctfd.yaml         # MariaDB, Redis, and CTFd Deployment + Ingress (ctf.class.net)
 │       ├── forgejo.yaml      # Deployment, PVC (10Gi), Service, and Ingress (git.class.net)
 │       ├── homepage.yaml     # Class Lab Hub dashboard deployment & Traefik ingress (class.net)
+│       ├── jellyfin.yaml     # Jellyfin media server + MAMADUCK SMB media PVC (media.class.net)
 │       ├── metallb-pool.yaml # lan-pool: 192.168.10.77 - 192.168.10.81
 │       ├── smb-creds.enc.yaml # SOPS-encrypted DUCKLING\svc-apps SMB Secret (kube-system)
 │       ├── smb-storage.yaml  # SMB3.1.1 StorageClasses backed by MAMADUCK (D:\AppsData, E:\Backups)

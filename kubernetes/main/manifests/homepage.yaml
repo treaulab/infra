@@ -145,6 +145,12 @@ data:
             description: "Self-Hosted Git & Code Collaboration"
             ping: "http://git.class.net"
 
+        - Jellyfin Media:
+            icon: jellyfin
+            href: "http://media.class.net"
+            description: "Self-Hosted Media Streaming Server"
+            ping: "http://media.class.net"
+
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
     body, #page_wrapper, #inner_wrapper {
@@ -185,6 +191,8 @@ spec:
             - "forgejo.class.net"
             - "ctf.class.net"
             - "ctfd.class.net"
+            - "media.class.net"
+            - "jellyfin.class.net"
         - ip: "192.168.10.70"
           hostnames:
             - "exam.duckling.local"
