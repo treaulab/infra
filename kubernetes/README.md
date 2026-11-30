@@ -32,19 +32,18 @@ kubernetes/
 │   └── values/               # Shared Helm values overrides
 │       ├── metallb.yaml      # Controller & speaker configuration
 │       └── traefik.yaml      # Traefik LoadBalancer service & entrypoints
-├── main/                     # Main 10-node cluster (mercury...pluto + raspi)
-│   ├── helmfile.yaml         # MetalLB + Traefik releases
-│   └── manifests/
-│       ├── metallb-pool.yaml # lan-pool: 192.168.10.200 - 192.168.10.220
-│       └── uptime-kuma.yaml  # Deployment, PVC, Service, and Ingress (kuma.lan)
-├── minecraft/                # Standalone 1-node cluster (minecraft @ 192.168.10.76)
+├── main/                     # Main multi-node cluster (mercury...pluto)
 │   ├── helmfile.yaml         # MetalLB + Traefik releases
 │   └── manifests/
 │       ├── ctfd.yaml         # MariaDB, Redis, and CTFd Deployment + Ingress (ctf.class.net)
 │       ├── forgejo.yaml      # Deployment, PVC (10Gi), Service, and Ingress (git.class.net)
 │       ├── homepage.yaml     # Class Lab Hub dashboard deployment & Traefik ingress (class.net)
-│       ├── metallb-pool.yaml # minecraft-pool: 192.168.10.77 - 192.168.10.81
+│       ├── metallb-pool.yaml # lan-pool: 192.168.10.77 - 192.168.10.81
 │       └── uptime-kuma.yaml  # Deployment, PVC (4Gi), Service, and Ingress (status.class.net)
+├── minecraft/                # Standalone 1-node cluster (minecraft @ 192.168.10.76)
+│   ├── helmfile.yaml         # MetalLB + Traefik releases
+│   └── manifests/
+│       └── metallb-pool.yaml # minecraft-pool: 192.168.10.200 - 192.168.10.220
 └── images/                   # Dockerfiles & build contexts for custom cluster images
 ```
 
@@ -55,12 +54,12 @@ Both clusters share identical ingress architecture while remaining completely is
 1. **MetalLB (v0.16.2)**:
    - Deployed via Helmfile into `metallb-system`.
    - Runs `metallb-controller` and `metallb-speaker` daemon.
-   - **`main` pool**: `192.168.10.200 - 192.168.10.220` with Layer 2 ARP advertisements (`l2-adv`).
-   - **`minecraft` pool**: `192.168.10.77 - 192.168.10.81` with Layer 2 ARP advertisements (`minecraft-l2-adv`).
+   - **`main` pool**: `192.168.10.77 - 192.168.10.81` with Layer 2 ARP advertisements (`l2-adv`).
+   - **`minecraft` pool**: `192.168.10.200 - 192.168.10.220` with Layer 2 ARP advertisements (`minecraft-l2-adv`).
 2. **Traefik (v42.3.2 / App v3.7.17)**:
    - Deployed via Helmfile into `traefik`.
-   - Exposed as `type: LoadBalancer`. On `main` it acquires `192.168.10.200`; on `minecraft` it acquires `192.168.10.77`.
-   - On `minecraft`, using VIP `.77` avoids port collisions with the host Docker CTFd container on `192.168.10.76:80`.
+   - Exposed as `type: LoadBalancer`. On `main` it acquires `192.168.10.77`; on `minecraft` it acquires `192.168.10.200`.
+   - Keeping `.200` on `minecraft` avoids port collisions with the host Docker CTFd container on `192.168.10.76:80`.
 
 > [!IMPORTANT]
 > **DPI Note on Quay.io & Akamai CDN**:

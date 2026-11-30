@@ -143,7 +143,7 @@ VALUES ({monitor_id}, {monitor_id}, {g_id}, 1000, {send_url});
 if __name__ == "__main__":
     sql_payload = "\n".join(sql_statements)
     cmd = [
-        "kubectl", "--kubeconfig", ".kube/k3s-minecraft.yaml", "exec", "-i",
+        "kubectl", "--kubeconfig", ".kube/k3s.yaml", "exec", "-i",
         "deploy/uptime-kuma", "--", "sqlite3", "/app/data/kuma.db"
     ]
     proc = subprocess.run(cmd, input=sql_payload, text=True, capture_output=True)

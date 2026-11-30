@@ -58,6 +58,21 @@
         default: allow
         direction: routed
 
+# --- AppArmor Container Signal Compatibility (Ubuntu 24.04+ / kernel 7.0+) ---
+- name: Check if AppArmor restrict_unprivileged_unconfined sysctl exists
+  ansible.builtin.stat:
+    path: /proc/sys/kernel/apparmor_restrict_unprivileged_unconfined
+  register: k3s_apparmor_unconfined_sysctl
+
+- name: Allow stacked container AppArmor profiles to signal unconfined peers
+  ansible.posix.sysctl:
+    name: kernel.apparmor_restrict_unprivileged_unconfined
+    value: "0"
+    sysctl_file: /etc/sysctl.d/99-k3s-apparmor.conf
+    state: present
+    reload: true
+  when: k3s_apparmor_unconfined_sysctl.stat.exists
+
 - name: Resolve K3s cluster token
   ansible.builtin.set_fact:
     k3s_node_token: >-

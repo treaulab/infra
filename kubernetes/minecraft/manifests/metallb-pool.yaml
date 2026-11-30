@@ -1,6 +1,6 @@
 ---
 # kubernetes/minecraft/manifests/metallb-pool.yaml
-# MetalLB Layer 2 IPAddressPool & L2Advertisement for standalone minecraft cluster (192.168.10.77 - 192.168.10.81).
+# MetalLB Layer 2 IPAddressPool & L2Advertisement for standalone minecraft cluster (192.168.10.200 - 192.168.10.220).
 
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
@@ -9,7 +9,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 192.168.10.77-192.168.10.81
+    - 192.168.10.200-192.168.10.220
   autoAssign: true
 
 ---

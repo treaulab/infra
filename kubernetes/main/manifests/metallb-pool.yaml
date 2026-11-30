@@ -1,5 +1,5 @@
 ---
-# kubernetes/manifests/metallb-pool.yaml
+# kubernetes/main/manifests/metallb-pool.yaml
 # MetalLB Layer 2 IPAddressPool & L2Advertisement for 192.168.10.0/24 subnet.
 
 apiVersion: metallb.io/v1beta1
@@ -9,7 +9,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-    - 192.168.10.200-192.168.10.220
+    - 192.168.10.77-192.168.10.81
   autoAssign: true
 
 ---

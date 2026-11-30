@@ -1,30 +1,28 @@
 ---
 # 1. THE STORAGE (PersistentVolumeClaim)
-# Uptime Kuma stores its SQLite database and config in `/app/data`.
-# This requests K3s to carve out disk space on the host so your monitors
-# and status pages survive pod restarts.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: uptime-kuma-data
+  namespace: default
 spec:
   accessModes:
-    - ReadWriteOnce  # Mounted by one node at a time
+    - ReadWriteOnce
   resources:
     requests:
       storage: 4Gi
 
 ---
 # 2. THE APP (Deployment)
-# Tells Kubernetes to keep exactly 1 copy of Uptime Kuma running.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: uptime-kuma
+  namespace: default
 spec:
   replicas: 1
   strategy:
-    type: Recreate  # Stop old pod before starting new one (SQLite safe)
+    type: Recreate
   selector:
     matchLabels:
       app: uptime-kuma
@@ -33,27 +31,62 @@ spec:
       labels:
         app: uptime-kuma
     spec:
+      hostAliases:
+        - ip: "192.168.10.76"
+          hostnames:
+            - "duckling.ctf.com"
+            - "minecraft.duckling.local"
+            - "minecraft.host"
+        - ip: "192.168.10.70"
+          hostnames:
+            - "exam.duckling.local"
+        - ip: "10.7.13.3"
+          hostnames:
+            - "netlab.pccsk12.com"
+        - ip: "192.168.10.68"
+          hostnames:
+            - "duckling.ai"
+        - ip: "192.168.10.77"
+          hostnames:
+            - "class.net"
+            - "class"
+            - "class.lan"
+            - "git.class.net"
+            - "forgejo.class.net"
+            - "ctf.class.net"
+            - "ctfd.class.net"
       containers:
         - name: uptime-kuma
           image: louislam/uptime-kuma:2
+          imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 3001  # Internal web port
+            - containerPort: 3001
+              name: http
+          env:
+            - name: NODE_TLS_REJECT_UNAUTHORIZED
+              value: "0"
           volumeMounts:
             - name: data
-              mountPath: /app/data  # Mount point inside container
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: uptime-kuma-data  # Connect to the claim above
+            claimName: uptime-kuma-data
 
 ---
 # 3. THE DOORWAY (Service: NodePort)
-# Opens port 30001 directly on your VM's LAN IP.
-# Kept alongside Ingress for direct node-level fallback.
 apiVersion: v1
 kind: Service
 metadata:
   name: uptime-kuma
+  namespace: default
 spec:
   type: NodePort
   selector:
@@ -65,18 +98,17 @@ spec:
 
 ---
 # 4. THE INGRESS (Traefik L7 Reverse Proxy)
-# Routes traffic coming to Traefik directly to Uptime Kuma.
-# Matches any host on port 80 or 'kuma.lan'.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: uptime-kuma
+  namespace: default
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
   ingressClassName: traefik
   rules:
-    - host: kuma.lan
+    - host: status.class.net
       http:
         paths:
           - path: /
@@ -86,7 +118,38 @@ spec:
                 name: uptime-kuma
                 port:
                   number: 3001
-    - http:
+    - host: kuma.class.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uptime-kuma
+                port:
+                  number: 3001
+    - host: status
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uptime-kuma
+                port:
+                  number: 3001
+    - host: status.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uptime-kuma
+                port:
+                  number: 3001
+    - host: kuma.lan
+      http:
         paths:
           - path: /
             pathType: Prefix

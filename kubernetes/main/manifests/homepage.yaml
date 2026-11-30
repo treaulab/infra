@@ -179,6 +179,8 @@ spec:
             - "duckling.ctf.com"
             - "minecraft.duckling.local"
             - "minecraft.host"
+        - ip: "192.168.10.11"
+          hostnames:
             - "git.class.net"
             - "forgejo.class.net"
             - "ctf.class.net"

@@ -178,6 +178,10 @@ ts node="all":
 byedpi node="untrusted":
     cd fleet && ansible-playbook -i inventory/prod.yml playbooks/host.yml --limit "{{node}}" --tags byedpi
 
+# Converge Wi-Fi Access Point on raspi (or specified node).
+ap node="raspi" *args="":
+    cd fleet && ansible-playbook -i inventory/prod.yml playbooks/host.yml --limit "{{node}}" {{args}}
+
 # Run kubectl against the main homelab cluster.
 k *args:
     #!/usr/bin/env bash
@@ -295,7 +299,7 @@ k-mc-sync:
 # Sync all classroom lab monitors into Uptime Kuma SQLite database.
 kuma-sync:
     python3 tools/sync-kuma-lab.py
-    kubectl --kubeconfig .kube/k3s-minecraft.yaml rollout restart deploy/uptime-kuma
+    kubectl --kubeconfig .kube/k3s.yaml rollout restart deploy/uptime-kuma
 
 # Sync classroom DNS zones and records to MamaDuck Active Directory.
 dns-sync:
