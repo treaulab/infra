@@ -1,0 +1,42 @@
+---
+# SMB StorageClasses backed by MAMADUCK (192.168.10.5)
+# Requires cluster-only Secret `smb-mamaduck-creds` in `kube-system`
+# (keys: `username`, `password`, `domain`) — NEVER commit credentials to Git.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: smb-mamaduck-apps
+provisioner: smb.csi.k8s.io
+parameters:
+  source: "//192.168.10.5/AppsData"
+  csi.storage.k8s.io/provisioner-secret-name: "smb-mamaduck-creds"
+  csi.storage.k8s.io/provisioner-secret-namespace: "kube-system"
+  csi.storage.k8s.io/node-stage-secret-name: "smb-mamaduck-creds"
+  csi.storage.k8s.io/node-stage-secret-namespace: "kube-system"
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+mountOptions:
+  - dir_mode=0777
+  - file_mode=0666
+  - vers=3.1.1
+  - seal
+
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: smb-mamaduck-backups
+provisioner: smb.csi.k8s.io
+parameters:
+  source: "//192.168.10.5/Backups"
+  csi.storage.k8s.io/provisioner-secret-name: "smb-mamaduck-creds"
+  csi.storage.k8s.io/provisioner-secret-namespace: "kube-system"
+  csi.storage.k8s.io/node-stage-secret-name: "smb-mamaduck-creds"
+  csi.storage.k8s.io/node-stage-secret-namespace: "kube-system"
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+mountOptions:
+  - dir_mode=0777
+  - file_mode=0666
+  - vers=3.1.1
+  - seal
