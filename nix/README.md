@@ -13,11 +13,12 @@ Declarative NixOS + `disko` host configurations deployed via `nixos-anywhere`.
    ```bash
    nix run github:nix-community/nixos-anywhere -- --vm-test --flake ./nix#minecraft
    ```
-3. **Deploy over SSH** *(wipes `/dev/nvme0n1` cleanly via `disko`, installs `infra-age.key` for `sops-nix`, and uses `root@` for initial `kexec`)*:
+3. **Deploy over SSH** *(wipes `/dev/nvme0n1` cleanly via `disko` into Btrfs subvolumes, installs `minecraft`'s dedicated SSH host key for `sops-nix`, and uses `root@` for initial `kexec`)*:
    ```bash
    git add nix/
    extra=$(mktemp -d)
-   install -Dm600 ~/Safe/keys/infra-age.key "$extra/var/lib/sops-nix/key.txt"
+   install -Dm600 ~/Safe/keys/minecraft_ssh_host_ed25519_key "$extra/etc/ssh/ssh_host_ed25519_key"
+   install -Dm644 ~/Safe/keys/minecraft_ssh_host_ed25519_key.pub "$extra/etc/ssh/ssh_host_ed25519_key.pub"
    nix run github:nix-community/nixos-anywhere -- --extra-files "$extra" --flake ./nix#minecraft root@192.168.10.76
    rm -rf "$extra"
    ```

@@ -8,6 +8,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "sd_mod" ];
   boot.kernelModules = [ "kvm-intel" ];
+  fileSystems."/persist".neededForBoot = true;
+  zramSwap.enable = true;
+  services.fstrim.enable = true;
 
   # --- Networking (Static 192.168.10.76 on eno1 via DPI-bypass gateway .2) ---
   systemd.network.links."10-eno1" = {
@@ -44,7 +47,7 @@
   # --- Secrets (sops-nix) ---
   sops = {
     defaultSopsFile = ./secrets.enc.yaml;
-    age.keyFile = "/var/lib/sops-nix/key.txt";
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets."sits-password-hash".neededForUsers = true;
     secrets."minecraft-password-hash".neededForUsers = true;
   };
