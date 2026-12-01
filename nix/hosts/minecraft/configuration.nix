@@ -115,12 +115,17 @@
     after = [ "incus.service" "incus-preseed.service" "sops-install-secrets.service" ];
     requires = [ "incus.service" "incus-preseed.service" ];
     wantedBy = [ "multi-user.target" ];
+    restartIfChanged = false;
     path = [ config.virtualisation.incus.package pkgs.coreutils ];
     script = ''
       set -euo pipefail
       if ! incus info minecraft >/dev/null 2>&1; then
         incus init images:ubuntu/26.04/cloud minecraft --vm
         incus config device override minecraft root size=250GiB
+      fi
+
+      if [ "$(incus list -c s --format csv minecraft)" = "RUNNING" ]; then
+        exit 0
       fi
 
       incus config device override minecraft eth0 hwaddr=9c:7b:ef:4d:12:55 >/dev/null 2>&1 \
