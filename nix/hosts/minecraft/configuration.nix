@@ -130,6 +130,9 @@
         incus config device override minecraft root size=250GiB
       fi
 
+      incus config device override minecraft eth0 hwaddr=9c:7b:ef:4d:12:55 >/dev/null 2>&1 \
+        || incus config device set minecraft eth0 hwaddr=9c:7b:ef:4d:12:55
+
       SITS_HASH="$(cat ${config.sops.secrets."sits-password-hash".path})"
       MC_HASH="$(cat ${config.sops.secrets."minecraft-password-hash".path})"
 
@@ -137,7 +140,7 @@
         limits.cpu=6 \
         limits.memory=32GiB \
         boot.autostart=true \
-        raw.qemu='-cpu host,kvm=off,-hypervisor -smbios type=0,vendor="HP",version="U47",date="05/12/2025" -smbios type=1,manufacturer="HP",product="ProLiant DL360 Gen10",version="1.0"'
+        raw.qemu='-cpu host,+invtsc,kvm=off,-hypervisor -smbios type=0,vendor="HP",version="U47",date="05/12/2025" -smbios type=1,manufacturer="HP",product="ProLiant DL360 Gen10",version="1.0" -smbios type=2,manufacturer="HP",product="ProLiant DL360 Gen10",version="1.0" -smbios type=3,manufacturer="HP",type=23'
 
       NETCFG="$(cat <<'EOF'
       version: 2
