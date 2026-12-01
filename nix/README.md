@@ -13,9 +13,12 @@ Declarative NixOS + `disko` host configurations deployed via `nixos-anywhere`.
    ```bash
    nix run github:nix-community/nixos-anywhere -- --vm-test --flake ./nix#minecraft
    ```
-3. **Deploy over SSH** *(wipes `/dev/nvme0n1` cleanly via `disko`)*:
+3. **Deploy over SSH** *(wipes `/dev/nvme0n1` cleanly via `disko` and installs `infra-age.key` for `sops-nix`)*:
    ```bash
-   nix run github:nix-community/nixos-anywhere -- --flake ./nix#minecraft admin@192.168.10.76
+   extra=$(mktemp -d)
+   install -Dm600 ~/Safe/keys/infra-age.key "$extra/var/lib/sops-nix/key.txt"
+   nix run github:nix-community/nixos-anywhere -- --extra-files "$extra" --flake ./nix#minecraft admin@192.168.10.76
+   rm -rf "$extra"
    ```
 4. **Restore `/home/minecraft/CTFd`** and start it with `docker compose up -d`, then `sudo tailscale up`.
 5. **Day-to-day updates** afterward:

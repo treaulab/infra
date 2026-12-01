@@ -40,13 +40,16 @@
     };
   };
 
-  # --- Users & SSH ---
-  users.users.root.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID1DPvhdKAa5lv7h28N63he3QDzplgzmRVhqtksMHqxT trueking@latitude"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIABS8kNJwKI805uHlCzxrt4yoHU+9R/h1DjxZNxnPJhh"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0Lfftk6XQYEZ2NnC1ALEbwAj9y+stPNavhrFh4f4md"
-    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCxJIEf2DkNIvF9NyUBafrmehn9TGTkeEikJybbN6szxv+KwJ5uDEFFS+ybLUFrQEJXHi/Kd8X3r9NyzmkHZJq9nrT5T5rZypLIAupnN2+a17vMUAiXC6KJtmP7i6jc81w4DRJs7tEW+umr1nOoimBvkbSI4jgek0FZYBAT828S5FF37srYHQoSRlLJ4zz17VRmDPS032My/gKe16ONTpJdq1zxAdwTxyLX8iw8vhymdKqYxbil6xWTBY/7m0hpHxiLXZF+Q0KEg5+Yyb3f8gLmwh6nrHUHuJfxPuayrS+NGl7vF0AhYAtTtSHaPnBe5331dGL7eH1x1OGHp481u0v+GpyvTF5UQD5A8gcgxyNUCUWXP1mucy5wdfaUX0vpY+LdbvAVtEoivDQ26fxmqfp9a1PIW/K+XWR/EEyG47LRAHYub8MzfwcMgbcD8b2/4sB84ACNrM795fSuoB6RJlRudRheRwske9nPgViX/Po+7njnq18QP7WsNYQotTjk8GLEdiJ13B2gDnliDrGbOxDj4U9yBdIKsYar2tbb8j6G8FFfWPwqglORBJzgFhTrUVWc/28swTHnQ/p5l0cotATck7edzZQ8xgPo/2lkrKu2OzJm79eaByDLsip7wVruCqzIncnMEYB5ppu4GoXo8uaY6CkSz5MZFKahlM+CljgD1w== duckling\\tjazaeri@CV11"
-  ];
+  # --- Secrets (sops-nix) ---
+  sops = {
+    defaultSopsFile = ./secrets.enc.yaml;
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+    secrets."sits-password-hash".neededForUsers = true;
+    secrets."minecraft-password-hash".neededForUsers = true;
+  };
+
+  # --- Users & SSH (No root SSH logins; LAN password auth for sits/minecraft) ---
+  users.mutableUsers = false;
 
   users.users.admin = {
     isNormalUser = true;
@@ -55,14 +58,31 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID1DPvhdKAa5lv7h28N63he3QDzplgzmRVhqtksMHqxT trueking@latitude"
     ];
   };
+
+  users.users.minecraft = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "docker" ];
+    hashedPasswordFile = config.sops.secrets."minecraft-password-hash".path;
+  };
+
+  users.users.sits = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    hashedPasswordFile = config.sops.secrets."sits-password-hash".path;
+  };
+
   security.sudo.wheelNeedsPassword = false;
 
   services.openssh = {
     enable = true;
     settings = {
-      PermitRootLogin = "prohibit-password";
+      PermitRootLogin = "no";
       PasswordAuthentication = false;
     };
+    extraConfig = ''
+      Match Address 192.168.10.0/24
+        PasswordAuthentication yes
+    '';
   };
 
   # --- Core Services ---
