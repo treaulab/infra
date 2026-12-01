@@ -10,6 +10,11 @@
   boot.kernelModules = [ "kvm-intel" ];
 
   # --- Networking (Static 192.168.10.76 on eno1 via DPI-bypass gateway .2) ---
+  systemd.network.links."10-eno1" = {
+    matchConfig.MACAddress = "9c:7b:ef:4d:12:54";
+    linkConfig.Name = "eno1";
+  };
+
   networking = {
     hostName = "minecraft";
     useDHCP = false;
