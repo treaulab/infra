@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 
 {
-  system.stateVersion = "25.05";
+  system.stateVersion = "27.05";
 
   # --- Boot & Hardware ---
   boot.loader.systemd-boot.enable = true;
