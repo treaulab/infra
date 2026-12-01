@@ -6,6 +6,7 @@ service:
   spec:
     # MetalLB will assign an IP from the 192.168.10.200-220 pool
     type: LoadBalancer
+    externalTrafficPolicy: Local
 
 ingressClass:
   enabled: true
