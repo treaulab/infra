@@ -12,7 +12,7 @@
   zramSwap.enable = true;
   services.fstrim.enable = true;
 
-  # --- Networking (Static 192.168.10.76 on eno1 via DPI-bypass gateway .2) ---
+  # --- Networking (Linux bridge br0 on eno1; .75 hypervisor + temp .76 for CTFd) ---
   systemd.network.links."10-eno1" = {
     matchConfig.MACAddress = "9c:7b:ef:4d:12:54";
     linkConfig.Name = "eno1";
@@ -22,7 +22,13 @@
     hostName = "minecraft";
     useDHCP = false;
     usePredictableInterfaceNames = true;
-    interfaces.eno1.ipv4.addresses = [
+    nftables.enable = true;
+    bridges.br0.interfaces = [ "eno1" ];
+    interfaces.br0.ipv4.addresses = [
+      {
+        address = "192.168.10.75";
+        prefixLength = 24;
+      }
       {
         address = "192.168.10.76";
         prefixLength = 24;
@@ -30,12 +36,12 @@
     ];
     defaultGateway = {
       address = "192.168.10.2";
-      interface = "eno1";
+      interface = "br0";
     };
     nameservers = [ "192.168.10.5" "1.1.1.1" ];
     firewall = {
       enable = true;
-      trustedInterfaces = [ "tailscale0" "docker0" ];
+      trustedInterfaces = [ "tailscale0" "docker0" "incusbr0" ];
       allowedTCPPorts = [
         22   # SSH
         80   # Classroom Docker CTFd
@@ -57,7 +63,7 @@
 
   users.users.admin = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" ];
+    extraGroups = [ "wheel" "docker" "incus-admin" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID1DPvhdKAa5lv7h28N63he3QDzplgzmRVhqtksMHqxT"
     ];
@@ -101,6 +107,39 @@
     autoPrune.enable = true;
   };
 
+  virtualisation.incus = {
+    enable = true;
+    preseed = {
+      storage_pools = [
+        {
+          name = "default";
+          driver = "btrfs";
+          config = {
+            source = "/var/lib/incus/storage-pools/default";
+          };
+        }
+      ];
+      profiles = [
+        {
+          name = "default";
+          devices = {
+            root = {
+              path = "/";
+              pool = "default";
+              type = "disk";
+            };
+            eth0 = {
+              name = "eth0";
+              nictype = "bridged";
+              parent = "br0";
+              type = "nic";
+            };
+          };
+        }
+      ];
+    };
+  };
+
   # --- Baseline Packages ---
   environment.systemPackages = with pkgs; [
     git
@@ -111,5 +150,8 @@
     vim
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    trusted-users = [ "root" "@wheel" ];
+  };
 }
