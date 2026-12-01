@@ -135,6 +135,26 @@ spec:
                 name: plusprep
                 port:
                   number: 80
+    - host: plusprep.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80
+    - host: prep.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: plusprep
+                port:
+                  number: 80
     - host: prep.class.net
       http:
         paths:

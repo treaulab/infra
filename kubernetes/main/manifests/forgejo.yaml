@@ -169,3 +169,23 @@ spec:
                 name: forgejo
                 port:
                   number: 3000
+    - host: git.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forgejo
+                port:
+                  number: 3000
+    - host: forgejo.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: forgejo
+                port:
+                  number: 3000

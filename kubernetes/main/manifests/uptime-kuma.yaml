@@ -158,3 +158,23 @@ spec:
                 name: uptime-kuma
                 port:
                   number: 3001
+    - host: status.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uptime-kuma
+                port:
+                  number: 3001
+    - host: kuma.class.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: uptime-kuma
+                port:
+                  number: 3001
