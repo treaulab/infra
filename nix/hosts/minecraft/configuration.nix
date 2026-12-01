@@ -206,6 +206,7 @@
       runcmd:
         - systemctl enable --now docker
         - systemctl restart ssh || systemctl restart sshd
+        - systemctl mask --now incus-agent || true
       EOF
       )"
       incus config set minecraft cloud-init.user-data="$USERDATA"
