@@ -9,7 +9,7 @@
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "sd_mod" ];
   boot.kernelModules = [ "kvm-intel" ];
 
-  # --- Networking (Static 192.168.10.76 on eno1) ---
+  # --- Networking (Static 192.168.10.76 on eno1 via DPI-bypass gateway .2) ---
   networking = {
     hostName = "minecraft";
     useDHCP = false;
@@ -21,21 +21,17 @@
       }
     ];
     defaultGateway = {
-      address = "192.168.10.1";
+      address = "192.168.10.2";
       interface = "eno1";
     };
     nameservers = [ "192.168.10.5" "1.1.1.1" ];
     firewall = {
       enable = true;
-      trustedInterfaces = [ "tailscale0" "docker0" "cni0" "flannel.1" ];
+      trustedInterfaces = [ "tailscale0" "docker0" ];
       allowedTCPPorts = [
-        22    # SSH
-        80    # Classroom Docker CTFd
-        443   # HTTPS
-        6443  # K3s API
-      ];
-      allowedUDPPorts = [
-        8472  # Flannel VXLAN
+        22   # SSH
+        80   # Classroom Docker CTFd
+        443  # HTTPS
       ];
     };
   };
@@ -63,6 +59,10 @@
     isNormalUser = true;
     extraGroups = [ "wheel" "docker" ];
     hashedPasswordFile = config.sops.secrets."minecraft-password-hash".path;
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0Lfftk6XQYEZ2NnC1ALEbwAj9y+stPNavhrFh4f4md"
+      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCxJIEf2DkNIvF9NyUBafrmehn9TGTkeEikJybbN6szxv+KwJ5uDEFFS+ybLUFrQEJXHi/Kd8X3r9NyzmkHZJq9nrT5T5rZypLIAupnN2+a17vMUAiXC6KJtmP7i6jc81w4DRJs7tEW+umr1nOoimBvkbSI4jgek0FZYBAT828S5FF37srYHQoSRlLJ4zz17VRmDPS032My/gKe16ONTpJdq1zxAdwTxyLX8iw8vhymdKqYxbil6xWTBY/7m0hpHxiLXZF+Q0KEg5+Yyb3f8gLmwh6nrHUHuJfxPuayrS+NGl7vF0AhYAtTtSHaPnBe5331dGL7eH1x1OGHp481u0v+GpyvTF5UQD5A8gcgxyNUCUWXP1mucy5wdfaUX0vpY+LdbvAVtEoivDQ26fxmqfp9a1PIW/K+XWR/EEyG47LRAHYub8MzfwcMgbcD8b2/4sB84ACNrM795fSuoB6RJlRudRheRwske9nPgViX/Po+7njnq18QP7WsNYQotTjk8GLEdiJ13B2gDnliDrGbOxDj4U9yBdIKsYar2tbb8j6G8FFfWPwqglORBJzgFhTrUVWc/28swTHnQ/p5l0cotATck7edzZQ8xgPo/2lkrKu2OzJm79eaByDLsip7wVruCqzIncnMEYB5ppu4GoXo8uaY6CkSz5MZFKahlM+CljgD1w=="
+    ];
   };
 
   users.users.sits = {
@@ -91,15 +91,6 @@
   virtualisation.docker = {
     enable = true;
     autoPrune.enable = true;
-  };
-
-  services.k3s = {
-    enable = true;
-    role = "server";
-    extraFlags = toString [
-      "--write-kubeconfig-mode=0644"
-      "--disable=traefik"
-    ];
   };
 
   # --- Baseline Packages ---

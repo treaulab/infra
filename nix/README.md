@@ -4,7 +4,7 @@ Declarative NixOS + `disko` host configurations deployed via `nixos-anywhere`.
 
 ## Hosts
 
-- **`minecraft`** (`192.168.10.76`, UEFI, `/dev/nvme0n1` 954 GB): Classroom Docker CTFd host + standalone K3s sandbox (`k3s-minecraft`).
+- **`minecraft`** (`192.168.10.76` via `192.168.10.2` gateway, UEFI, `/dev/nvme0n1` 954 GB): Minimal Classroom Docker CTFd host (`SSH`, `Docker`, `Tailscale`, `sops-nix`).
 
 ## Safe Deployment Workflow (`minecraft`)
 
