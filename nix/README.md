@@ -1,0 +1,24 @@
+# NixOS Configurations (`nix/`)
+
+Declarative NixOS + `disko` host configurations deployed via `nixos-anywhere`.
+
+## Hosts
+
+- **`minecraft`** (`192.168.10.76`, UEFI, `/dev/nvme0n1` 954 GB): Classroom Docker CTFd host + standalone K3s sandbox (`k3s-minecraft`).
+
+## Safe Deployment Workflow (`minecraft`)
+
+1. **Back up the live classroom Docker CTFd (`/home/minecraft/CTFd`) first** (compose files, MariaDB dump, `.data/CTFd/uploads`) off-box to MAMADUCK (`E:\Backups`).
+2. **Test in a local QEMU VM** before touching `192.168.10.76`:
+   ```bash
+   nix run github:nix-community/nixos-anywhere -- --vm-test --flake ./nix#minecraft
+   ```
+3. **Deploy over SSH** *(wipes `/dev/nvme0n1` cleanly via `disko`)*:
+   ```bash
+   nix run github:nix-community/nixos-anywhere -- --flake ./nix#minecraft admin@192.168.10.76
+   ```
+4. **Restore `/home/minecraft/CTFd`** and start it with `docker compose up -d`, then `sudo tailscale up`.
+5. **Day-to-day updates** afterward:
+   ```bash
+   nixos-rebuild switch --flake ./nix#minecraft --target-host admin@192.168.10.76 --sudo
+   ```
