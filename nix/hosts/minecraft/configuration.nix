@@ -37,11 +37,9 @@
     nameservers = [ "192.168.10.5" "1.1.1.1" ];
     firewall = {
       enable = true;
-      trustedInterfaces = [ "tailscale0" "docker0" "incusbr0" ];
+      trustedInterfaces = [ "tailscale0" "incusbr0" ];
       allowedTCPPorts = [
         22   # SSH
-        80   # Classroom Docker CTFd
-        443  # HTTPS
       ];
     };
   };
@@ -59,7 +57,7 @@
 
   users.users.admin = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" "incus-admin" ];
+    extraGroups = [ "wheel" "incus-admin" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID1DPvhdKAa5lv7h28N63he3QDzplgzmRVhqtksMHqxT"
     ];
@@ -77,11 +75,6 @@
 
   # --- Core Services ---
   services.tailscale.enable = true;
-
-  virtualisation.docker = {
-    enable = true;
-    autoPrune.enable = true;
-  };
 
   virtualisation.incus = {
     enable = true;
