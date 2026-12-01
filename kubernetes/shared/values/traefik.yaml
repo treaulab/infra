@@ -14,3 +14,16 @@ ingressClass:
 global:
   sendAnonymousUsage: false
   checkNewVersion: false
+
+log:
+  level: "INFO"
+
+accessLog:
+  enabled: true
+  format: "json"
+  fields:
+    defaultMode: keep
+    headers:
+      defaultMode: drop
+      names:
+        User-Agent: keep
