@@ -58,17 +58,17 @@ data:
     cardBlur: "md"
     hideVersion: true
     layout:
-      Classroom & Coursework:
+      Coursework & Cert Prep:
         style: "row"
         columns: 4
         icon: mdi-school
-      Cyber Lab Platforms:
+      Cyber Labs & Community:
         style: "row"
-        columns: 4
+        columns: 5
         icon: mdi-shield-check
       Experimental:
         style: "row"
-        columns: 4
+        columns: 2
         icon: mdi-flask
 
   widgets.yaml: |
@@ -85,7 +85,7 @@ data:
           hour12: true
 
   services.yaml: |
-    - Classroom & Coursework:
+    - Coursework & Cert Prep:
         - Canvas LMS:
             icon: si-canvas
             href: "https://pccsk12.instructure.com/login/saml"
@@ -98,34 +98,19 @@ data:
             description: "Courseware & Lab Simulations"
             ping: "https://labsimapp.testout.com"
 
+        - PlusPrep Security+:
+            icon: mdi-shield-key
+            href: "https://plusprep.class.net"
+            description: "CompTIA Security+ Study & Practice App"
+            ping: "https://plusprep.class.net"
+
         - Exam Portal:
             icon: windows-11.png
             href: "https://exam.duckling.local"
             description: "Online Testing & Certification"
             ping: "https://exam.duckling.local"
 
-        - SITS:
-            icon: https://sitservices.org/assets/logo/logo.svg
-            href: "https://sitservices.org/"
-            description: "Student IT Services (Nonprofit)"
-            ping: "https://sitservices.org"
-
-    - Cyber Lab Platforms:
-        - DuckPond Fleet Status:
-            icon: uptime-kuma
-            href: "https://status.class.net/status/default"
-            description: "DuckPond Fleet & Service Health"
-            widget:
-              type: uptimekuma
-              url: "http://uptime-kuma:3001"
-              slug: "default"
-
-        - Duckling AI:
-            icon: openai
-            href: "https://duckling.ai"
-            description: "Local AI Platform"
-            ping: "https://duckling.ai"
-
+    - Cyber Labs & Community:
         - Cyber CTF:
             icon: mdi-flag-checkered
             href: "http://duckling.ctf.com"
@@ -137,6 +122,27 @@ data:
             href: "https://netlab.pccsk12.com"
             description: "P-CCS Networking & Cyber Lab"
             ping: "https://netlab.pccsk12.com"
+
+        - Duckling AI:
+            icon: openai
+            href: "https://duckling.ai"
+            description: "Local AI Platform"
+            ping: "https://duckling.ai"
+
+        - SITS:
+            icon: https://sitservices.org/assets/logo/logo.svg
+            href: "https://sitservices.org/"
+            description: "Student IT Services (Nonprofit)"
+            ping: "https://sitservices.org"
+
+        - DuckPond Fleet Status:
+            icon: uptime-kuma
+            href: "https://status.class.net/status/default"
+            description: "DuckPond Fleet & Service Health"
+            widget:
+              type: uptimekuma
+              url: "http://uptime-kuma:3001"
+              slug: "default"
 
     - Experimental:
         - Classroom Git:
@@ -151,12 +157,6 @@ data:
             description: "Self-Hosted Media Streaming Server"
             ping: "https://media.class.net"
 
-        - PlusPrep Security+:
-            icon: mdi-shield-key
-            href: "https://plusprep.class.net"
-            description: "CompTIA Security+ Study & Practice App"
-            ping: "https://plusprep.class.net"
-
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
     body, #page_wrapper, #inner_wrapper {
@@ -164,7 +164,11 @@ data:
       min-height: 100vh;
     }
 
-  bookmarks.yaml: ""
+  bookmarks.yaml: |
+    - Quick Tools:
+        - CyberChef:
+            - abbr: CC
+              href: "https://gchq.github.io/CyberChef/"
 
 ---
 apiVersion: apps/v1
