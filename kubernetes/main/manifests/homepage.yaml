@@ -113,7 +113,7 @@ data:
     - Cyber Lab Platforms:
         - DuckPond Fleet Status:
             icon: uptime-kuma
-            href: "http://status.class.net/status/default"
+            href: "https://status.class.net/status/default"
             description: "DuckPond Fleet & Service Health"
             widget:
               type: uptimekuma
@@ -141,21 +141,21 @@ data:
     - Experimental:
         - Classroom Git:
             icon: forgejo
-            href: "http://git.class.net"
+            href: "https://git.class.net"
             description: "Self-Hosted Git & Code Collaboration"
-            ping: "http://git.class.net"
+            ping: "https://git.class.net"
 
         - Jellyfin Media:
             icon: jellyfin
-            href: "http://media.class.net"
+            href: "https://media.class.net"
             description: "Self-Hosted Media Streaming Server"
-            ping: "http://media.class.net"
+            ping: "https://media.class.net"
 
         - PlusPrep Security+:
             icon: mdi-shield-key
-            href: "http://plusprep.class.net"
+            href: "https://plusprep.class.net"
             description: "CompTIA Security+ Study & Practice App"
-            ping: "http://plusprep.class.net"
+            ping: "https://plusprep.class.net"
 
   custom.css: |
     /* Modern Obsidian Theme - Deep Charcoal / Obsidian Gradient */
