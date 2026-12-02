@@ -125,9 +125,16 @@ metadata:
   name: forgejo
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - secretName: class-wildcard-tls
+      hosts:
+        - git.class.net
+        - forgejo.class.net
+        - git.class.lan
+        - forgejo.class.lan
   rules:
     - host: git.class.net
       http:

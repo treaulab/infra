@@ -302,9 +302,16 @@ metadata:
   name: ctfd
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - secretName: class-wildcard-tls
+      hosts:
+        - ctf.class.net
+        - ctfd.class.net
+        - ctf.class.lan
+        - ctfd.class.lan
   rules:
     - host: ctf.class.net
       http:

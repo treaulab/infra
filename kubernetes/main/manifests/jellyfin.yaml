@@ -149,9 +149,16 @@ metadata:
   name: jellyfin
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - secretName: class-wildcard-tls
+      hosts:
+        - media.class.net
+        - jellyfin.class.net
+        - media.class.lan
+        - jellyfin.class.lan
   rules:
     - host: media.class.net
       http:

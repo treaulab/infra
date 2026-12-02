@@ -121,9 +121,16 @@ metadata:
   name: plusprep
   namespace: default
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
+  tls:
+    - secretName: class-wildcard-tls
+      hosts:
+        - plusprep.class.net
+        - prep.class.net
+        - plusprep.class.lan
+        - prep.class.lan
   rules:
     - host: plusprep.class.net
       http:
