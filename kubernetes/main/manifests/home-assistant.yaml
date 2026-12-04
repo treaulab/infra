@@ -34,6 +34,13 @@ spec:
       labels:
         app.kubernetes.io/name: home-assistant
     spec:
+      hostAliases:
+        - ip: "192.168.10.77"
+          hostnames:
+            - "ha.class.net"
+            - "home.class.net"
+            - "ha.class.lan"
+            - "home.class.lan"
       initContainers:
         - name: init-proxy-config
           image: busybox:1.37
