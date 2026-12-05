@@ -34,4 +34,4 @@ gateway_byedpi_user: "byedpi"
 gateway_byedpi_bind: "0.0.0.0"
 gateway_byedpi_port: 1080
 gateway_byedpi_transparent_port: 1081
-gateway_byedpi_opts: "-c 2048 --auto=torst,ssl_err -T 2 --oob 1+sm"
+gateway_byedpi_opts: "-c 2048 --auto=torst,ssl_err -T 2 --tlsrec 1+s --oob 1+s+m"
