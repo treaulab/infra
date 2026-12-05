@@ -70,23 +70,17 @@ all:
           ansible_user: treau
           ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
           k3s_role: agent
-        raspi:
-          ansible_host: 192.168.10.161 # Raspberry Pi ARM64 (1GB RAM)
-          ansible_user: pi
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          k3s_role: agent
     routers:
       hosts:
-        i:
-          ansible_host: 100.101.14.72 # Raspberry Pi LAN/Tailscale gateway
-          ansible_user: treau
-          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
-          tailscale_extra_args: "--ssh --advertise-routes=192.168.10.0/24"
         gateway:
           ansible_host: 192.168.10.2 # DPI Bypass Gateway (Ubuntu Minimal)
           ansible_user: treau
           ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
           enable_dpi_gateway: true
+        raspi:
+          ansible_host: 192.168.10.161 # Raspberry Pi 3B+ 5GHz Bridged Access Point
+          ansible_user: pi
+          ansible_ssh_common_args: "-o StrictHostKeyChecking=accept-new"
     untrusted:
       hosts:
         beefyboi:

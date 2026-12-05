@@ -23,5 +23,12 @@
         ./hosts/minecraft/configuration.nix
       ];
     };
+
+    nixosConfigurations.femboi = nixpkgs.lib.nixosSystem {
+      system = "aarch64-linux";
+      modules = [
+        ./hosts/femboi/configuration.nix
+      ];
+    };
   };
 }

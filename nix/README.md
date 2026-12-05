@@ -5,6 +5,7 @@ Declarative NixOS + `disko` host configurations deployed via `nixos-anywhere`.
 ## Hosts
 
 - **`minecraft` hypervisor** (`192.168.10.75` via `br0` + `192.168.10.2` gateway, UEFI, `/dev/nvme0n1` 954 GB Btrfs): Private NixOS hypervisor (`SSH` for `admin`, `Incus`, `Tailscale` `tag:untrusted`, `sops-nix`) hosting the `minecraft` Ubuntu 26.04 KVM VM at `192.168.10.76` (Docker CTFd).
+- **`femboi`** (`192.168.10.50` via `eth0` + `192.168.10.1` gateway, Dell MAC spoof `d4:be:d9:4a:71:c2`, Raspberry Pi 4 Model B `aarch64`, `/dev/mmcblk0p2` 15 GB ext4): Bare-bones NixOS node (`SSH` for `user`, `nftables`, `zramSwap`, volatile `journald`). Update with `just nix-switch femboi user@192.168.10.50`.
 
 ## Safe Deployment Workflow (`minecraft`)
 

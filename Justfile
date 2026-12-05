@@ -347,3 +347,17 @@ secrets-check:
       git check-ignore -q .envrc
     fi
     echo "OK: secrets paths are ignored and no .env/.envrc is tracked."
+
+# Deploy a NixOS configuration over SSH (builds on target by default for aarch64 hosts).
+nix-switch host target="user@192.168.10.50":
+    nixos-rebuild switch --flake ./nix#{{host}} --target-host {{target}} --build-host {{target}} --sudo
+
+# Build a NixOS SD card image (.img.zst) for an aarch64 host (uses remote builder if local lacks binfmt).
+nix-sd-image host="femboi" builder="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    opts=(--extra-experimental-features "nix-command flakes")
+    if [ -n "{{builder}}" ]; then
+      opts+=(--eval-store auto --store "ssh-ng://{{builder}}")
+    fi
+    nix build "${opts[@]}" "./nix#nixosConfigurations.{{host}}.config.system.build.sdImage"
