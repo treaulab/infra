@@ -42,5 +42,5 @@ function FindProxyForURL(url, host) {
         return "DIRECT";
     }
 
-    return "PROXY {{ gateway_ip }}:{{ gateway_tinyproxy_port }}; DIRECT";
+    return "SOCKS5 {{ gateway_ip }}:{{ gateway_byedpi_port }}; DIRECT";
 }

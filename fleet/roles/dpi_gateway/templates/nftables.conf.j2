@@ -4,6 +4,10 @@
 flush ruleset
 
 table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "{{ gateway_interface }}" ip saddr 192.168.10.0/24 ip daddr != { 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 224.0.0.0/4, 23.0.0.0/8 } tcp dport { 80, 443 } redirect to :{{ gateway_byedpi_transparent_port }}
+    }
     chain postrouting {
         type nat hook postrouting priority srcnat; policy accept;
         ip saddr 192.168.10.0/24 ip daddr != 192.168.10.0/24 oifname "{{ gateway_interface }}" masquerade

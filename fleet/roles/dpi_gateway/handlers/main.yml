@@ -15,7 +15,6 @@
   ansible.builtin.systemd:
     name: nftables
     state: restarted
-  notify: Restart zapret2
 
 - name: Restart tinyproxy
   ansible.builtin.systemd:
@@ -27,7 +26,12 @@
     name: nginx
     state: restarted
 
-- name: Restart zapret2
+- name: Restart byedpi-socks
   ansible.builtin.systemd:
-    name: zapret2
+    name: byedpi-socks
+    state: restarted
+
+- name: Restart byedpi-transparent
+  ansible.builtin.systemd:
+    name: byedpi-transparent
     state: restarted
