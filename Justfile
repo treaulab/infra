@@ -248,7 +248,14 @@ k-apply cluster="main":
       echo "ERROR: kubeconfig '$cfg' not found." >&2
       exit 1
     fi
-    KUBECONFIG="$PWD/$cfg" kubectl apply -f "kubernetes/${c}/manifests"
+    for f in "kubernetes/${c}/manifests"/*.yaml "kubernetes/${c}/manifests"/*.yml; do
+      [ -e "$f" ] || continue
+      if [[ "$f" == *.enc.yaml || "$f" == *.enc.yml ]]; then
+        sops -d "$f" | KUBECONFIG="$PWD/$cfg" kubectl apply -f -
+      else
+        KUBECONFIG="$PWD/$cfg" kubectl apply -f "$f"
+      fi
+    done
 
 # Run helmfile against a cluster (default: main).
 k-helmfile cluster="main" *args="apply":
@@ -290,7 +297,14 @@ k-sync cluster="main":
     fi
     KUBECONFIG="$PWD/$cfg" helmfile --kubeconfig "$PWD/$cfg" -f "kubernetes/${c}/helmfile.yaml" apply
     KUBECONFIG="$PWD/$cfg" kubectl wait --namespace metallb-system --for=condition=ready pod --selector=app.kubernetes.io/component=controller --timeout=90s
-    KUBECONFIG="$PWD/$cfg" kubectl apply -f "kubernetes/${c}/manifests"
+    for f in "kubernetes/${c}/manifests"/*.yaml "kubernetes/${c}/manifests"/*.yml; do
+      [ -e "$f" ] || continue
+      if [[ "$f" == *.enc.yaml || "$f" == *.enc.yml ]]; then
+        sops -d "$f" | KUBECONFIG="$PWD/$cfg" kubectl apply -f -
+      else
+        KUBECONFIG="$PWD/$cfg" kubectl apply -f "$f"
+      fi
+    done
 
 # Convenience alias: full convergence specifically for minecraft cluster.
 k-mc-sync:
